@@ -1,3 +1,7 @@
 packages:
   - "app/*"
   - "package/*"
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: false
+  prisma: true
