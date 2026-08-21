@@ -1,6 +1,8 @@
 import "dotenv/config";
 
 import express from "express";
+import cors from "cors";
+
 import { PrismaClient } from "../../generated/prisma/client.ts";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
@@ -17,6 +19,7 @@ const prisma = new PrismaClient({
   adapter,
 });
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (_req, res) => {
@@ -25,11 +28,30 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.post("/post", (req, res) => {
-  res.json({
-    message: "POST request successful",
-    data: req.body,
-  });
+app.post("/post", async (req, res) => {
+  try {
+    const { name, username, email, password } = req.body;
+
+    const registration = await prisma.registration.create({
+      data: {
+        name,
+        username,
+        email,
+        password,
+      },
+    });
+
+    res.status(201).json({
+      message: "Registration successful",
+      data: registration,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Registration failed",
+    });
+  }
 });
 
 app.listen(3000, () => {
