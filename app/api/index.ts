@@ -2,6 +2,7 @@ import "dotenv/config";
 
 import express from "express";
 import cors from "cors";
+import bcrypt from "bcrypt"
 
 import { PrismaClient } from "../../generated/prisma/client.ts";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -30,14 +31,15 @@ app.get("/", (_req, res) => {
 
 app.post("/post", async (req, res) => {
   try {
+    
     const { name, username, email, password } = req.body;
-
+   let hashPassword = await bcrypt.hash(password,11)
     const registration = await prisma.registration.create({
       data: {
         name,
         username,
         email,
-        password,
+        password : hashPassword,
       },
     });
 

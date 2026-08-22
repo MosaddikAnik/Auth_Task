@@ -3,5 +3,6 @@ packages:
   - "package/*"
 allowBuilds:
   '@prisma/engines': true
+  bcrypt: true
   esbuild: false
   prisma: true
